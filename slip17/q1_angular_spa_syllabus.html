@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html ng-app="syllabusApp">
+<head><title>M.Sc CS Sem-II Syllabus SPA</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+</head>
+<body ng-controller="NavCtrl">
+<h2>M.Sc (CS) Sem-II Syllabus</h2>
+<a href="#!/fsd">Full Stack Dev</a> |
+<a href="#!/ds">Data Science</a> |
+<a href="#!/ml">Machine Learning</a> |
+<a href="#!/se">Software Engg</a>
+<hr>
+<div ng-view></div>
+
+<script>
+var app = angular.module('syllabusApp', ['ngRoute']);
+
+app.config(function($routeProvider) {
+  $routeProvider
+    .when('/fsd', {template: '<h3>CS-560: Full Stack Development-I</h3><ul><li>HTML, CSS, JavaScript</li><li>Node.js & Express</li><li>AngularJS</li><li>MySQL with Node.js</li></ul>'})
+    .when('/ds',  {template: '<h3>CS-562: Data Science</h3><ul><li>Python for Data Science</li><li>Pandas, NumPy</li><li>Data Visualization</li><li>Statistical Analysis</li></ul>'})
+    .when('/ml',  {template: '<h3>CS-563: Machine Learning</h3><ul><li>Supervised Learning</li><li>Unsupervised Learning</li><li>Neural Networks</li><li>Model Evaluation</li></ul>'})
+    .when('/se',  {template: '<h3>CS-564: Software Engineering</h3><ul><li>SDLC Models</li><li>UML Diagrams</li><li>Testing Techniques</li><li>Project Management</li></ul>'})
+    .otherwise({redirectTo: '/fsd'});
+});
+
+app.controller('NavCtrl', function($scope) {
+  $scope.title = 'Syllabus Navigation';
+});
+</script>
+</body>
+</html>

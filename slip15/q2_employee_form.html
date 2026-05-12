@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>Employee Form Validation</title></head>
+<body>
+<h2>Employee Registration - Regex Validation</h2>
+<form onsubmit="return validate()">
+  Name:         <input type="text" id="name"    placeholder="Full Name"><br><br>
+  Email ID:     <input type="text" id="email"   placeholder="Email"><br><br>
+  Mobile No:    <input type="text" id="mobile"  placeholder="10-digit mobile"><br><br>
+  Department:   <input type="text" id="dept"    placeholder="Department"><br><br>
+  Joining Date: <input type="text" id="joining" placeholder="DD/MM/YYYY"><br><br>
+  <input type="submit" value="Submit">
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validate() {
+  var name    = document.getElementById('name').value.trim();
+  var email   = document.getElementById('email').value.trim();
+  var mobile  = document.getElementById('mobile').value.trim();
+  var dept    = document.getElementById('dept').value.trim();
+  var joining = document.getElementById('joining').value.trim();
+  var msg     = document.getElementById('msg');
+
+  var nameReg   = /^[A-Za-z ]+$/;
+  var emailReg  = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  var mobileReg = /^[6-9]\d{9}$/;
+  var deptReg   = /^[A-Za-z &]+$/;
+  var dateReg   = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+
+  if (!nameReg.test(name))     { msg.innerText = 'Name: letters and spaces only.';  return false; }
+  if (!emailReg.test(email))   { msg.innerText = 'Invalid email address.';           return false; }
+  if (!mobileReg.test(mobile)) { msg.innerText = 'Mobile: 10 digits starting 6-9.'; return false; }
+  if (!deptReg.test(dept))     { msg.innerText = 'Invalid department name.';         return false; }
+  if (!dateReg.test(joining))  { msg.innerText = 'Date must be DD/MM/YYYY.';         return false; }
+
+  msg.style.color = 'green';
+  msg.innerText = 'Employee record is valid!';
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html ng-app="validApp">
+<head><title>AngularJS SPA Validation</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ValidCtrl">
+<h2>User Details Validation (SPA)</h2>
+<form name="detailsForm" novalidate>
+  Name:
+  <input type="text" name="uname" ng-model="user.name"
+    ng-pattern="/^[A-Za-z ]+$/" required><br>
+  <span ng-show="detailsForm.uname.$error.pattern">Name must contain characters only.</span>
+  <span ng-show="detailsForm.uname.$error.required && detailsForm.uname.$dirty">Name is required.</span><br>
+
+  Address:
+  <input type="text" name="address" ng-model="user.address" required><br>
+  <span ng-show="detailsForm.address.$error.required && detailsForm.address.$dirty">Address is required.</span><br>
+
+  Mobile (10 digits):
+  <input type="text" name="mobile" ng-model="user.mobile"
+    ng-pattern="/^[6-9]\d{9}$/" required><br>
+  <span ng-show="detailsForm.mobile.$error.pattern">Mobile must be 10 digits starting with 6-9.</span><br>
+
+  Pin Code (6 digits):
+  <input type="text" name="pincode" ng-model="user.pincode"
+    ng-pattern="/^\d{6}$/" required><br>
+  <span ng-show="detailsForm.pincode.$error.pattern">Pin code must be exactly 6 digits.</span><br>
+
+  Email:
+  <input type="email" name="email" ng-model="user.email" required><br>
+  <span ng-show="detailsForm.email.$error.email">Email must contain @ and . symbol.</span><br><br>
+
+  <button ng-click="submit()" ng-disabled="detailsForm.$invalid">Submit</button>
+</form>
+<p>{{message}}</p>
+<script>
+angular.module('validApp', [])
+.controller('ValidCtrl', function($scope) {
+  $scope.user = {};
+  $scope.submit = function() {
+    $scope.message = 'Details submitted for: ' + $scope.user.name;
+  };
+});
+</script>
+</body>
+</html>

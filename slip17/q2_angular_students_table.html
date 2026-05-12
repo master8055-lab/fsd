@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head><title>Student Details Table - AngularJS</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="StudentCtrl">
+<h2>Student Details (using ng-repeat)</h2>
+<table border="1">
+  <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Marks</th></tr>
+  <tr ng-repeat="s in students">
+    <td>{{s.roll}}</td><td>{{s.name}}</td><td>{{s.branch}}</td><td>{{s.marks}}</td>
+  </tr>
+</table>
+<script>
+angular.module('studentApp', [])
+.controller('StudentCtrl', function($scope) {
+  $scope.students = [
+    {roll:1,  name:'Aakash Patil',   branch:'CS', marks:85},
+    {roll:2,  name:'Bhavana Sharma', branch:'IT', marks:78},
+    {roll:3,  name:'Chetan More',    branch:'CS', marks:92},
+    {roll:4,  name:'Deepa Kulkarni', branch:'CS', marks:74},
+    {roll:5,  name:'Esha Joshi',     branch:'IT', marks:88},
+    {roll:6,  name:'Farhan Shaikh',  branch:'CS', marks:65},
+    {roll:7,  name:'Gauri Desai',    branch:'IT', marks:90},
+    {roll:8,  name:'Harsh Mehta',    branch:'CS', marks:72},
+    {roll:9,  name:'Isha Reddy',     branch:'IT', marks:81},
+    {roll:10, name:'Jayesh Naik',    branch:'CS', marks:76},
+  ];
+});
+</script>
+</body>
+</html>

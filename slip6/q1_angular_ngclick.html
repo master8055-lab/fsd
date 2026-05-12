@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html ng-app="clickApp">
+<head><title>AngularJS ng-click</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ClickCtrl">
+<h2>AngularJS ng-click Directive Demo</h2>
+<button ng-click="showAlert()">Click Me!</button>
+<button ng-click="count = count + 1">Clicked {{count}} times</button>
+<p ng-show="clicked">{{alertMsg}}</p>
+<script>
+angular.module('clickApp', [])
+.controller('ClickCtrl', function($scope) {
+  $scope.count = 0;
+  $scope.clicked = false;
+  $scope.showAlert = function() {
+    $scope.alertMsg = 'Hello! Button was clicked!';
+    $scope.clicked = true;
+    alert($scope.alertMsg);
+  };
+});
+</script>
+</body>
+</html>

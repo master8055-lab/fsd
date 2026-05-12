@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head><title>Student Registration - AngularJS</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="StudentCtrl">
+<h2>Student Registration</h2>
+
+<!-- Greeting using ng-show -->
+<h3 ng-show="hour >= 5  && hour < 12">Good Morning!</h3>
+<h3 ng-show="hour >= 12 && hour < 17">Good Afternoon!</h3>
+<h3 ng-show="hour >= 17 && hour < 21">Good Evening!</h3>
+<h3 ng-show="hour >= 21 || hour < 5">Good Night!</h3>
+
+<form name="regForm" novalidate>
+  First Name: <input type="text" name="fname" ng-model="student.fname"
+    ng-pattern="/^[A-Za-z]+$/" required><br>
+  <span ng-show="regForm.fname.$error.pattern || regForm.fname.$error.required">
+    First name: alphabets only, required.</span><br>
+
+  Last Name: <input type="text" name="lname" ng-model="student.lname"
+    ng-pattern="/^[A-Za-z]+$/" required><br>
+  <span ng-show="regForm.lname.$error.pattern || regForm.lname.$error.required">
+    Last name: alphabets only, required.</span><br>
+
+  Age: <input type="number" name="age" ng-model="student.age"
+    ng-min="18" ng-max="50" required><br>
+  <span ng-show="regForm.age.$error.min || regForm.age.$error.max || regForm.age.$error.required">
+    Age must be between 18 and 50.</span><br>
+
+  <button ng-click="submit()" ng-disabled="regForm.$invalid">Register</button>
+</form>
+<p>{{message}}</p>
+
+<script>
+angular.module('studentApp', [])
+.controller('StudentCtrl', function($scope) {
+  $scope.hour    = new Date().getHours();
+  $scope.student = {};
+  $scope.submit  = function() {
+    $scope.message = 'Registration Successful for ' + $scope.student.fname + ' ' + $scope.student.lname;
+  };
+});
+</script>
+</body>
+</html>

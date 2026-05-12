@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student Registration</title></head>
+<body>
+<h2>Student Registration Form</h2>
+<form onsubmit="return validate()">
+  First Name: <input type="text" id="fname"><br><br>
+  Last Name:  <input type="text" id="lname"><br><br>
+  Age:        <input type="number" id="age"><br><br>
+  Email:      <input type="text" id="email"><br><br>
+  <input type="submit" value="Register">
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validate() {
+  var fname = document.getElementById('fname').value.trim();
+  var lname = document.getElementById('lname').value.trim();
+  var age   = parseInt(document.getElementById('age').value);
+  var msg   = document.getElementById('msg');
+  var nameReg = /^[A-Za-z]+$/;
+
+  if (!nameReg.test(fname)) {
+    msg.innerText = 'First name must contain alphabets only.';
+    return false;
+  }
+  if (!nameReg.test(lname)) {
+    msg.innerText = 'Last name must contain alphabets only.';
+    return false;
+  }
+  if (isNaN(age) || age < 18 || age > 50) {
+    msg.innerText = 'Age must be between 18 and 50.';
+    return false;
+  }
+  msg.style.color = 'green';
+  msg.innerText = 'Registration Successful!';
+  return false;
+}
+</script>
+</body>
+</html>

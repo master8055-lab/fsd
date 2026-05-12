@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="locationApp">
+<head><title>AngularJS Current Location</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="LocationCtrl">
+<h2>Current Web Page Location</h2>
+<table border="1">
+  <tr><th>Property</th><th>Value</th></tr>
+  <tr><td>Full URL (href)</td>     <td>{{loc.href}}</td></tr>
+  <tr><td>Host</td>                <td>{{loc.host}}</td></tr>
+  <tr><td>Hostname</td>            <td>{{loc.hostname}}</td></tr>
+  <tr><td>Port</td>                <td>{{loc.port || 'Default (80/443)'}}</td></tr>
+  <tr><td>Protocol</td>            <td>{{loc.protocol}}</td></tr>
+  <tr><td>Pathname</td>            <td>{{loc.pathname}}</td></tr>
+  <tr><td>Hash</td>                <td>{{loc.hash || 'None'}}</td></tr>
+  <tr><td>Search/Query String</td> <td>{{loc.search || 'None'}}</td></tr>
+  <tr><td>Origin</td>              <td>{{loc.origin}}</td></tr>
+</table>
+<br>
+<button ng-click="refresh()">Refresh Location</button>
+<script>
+angular.module('locationApp', [])
+.controller('LocationCtrl', function($scope, $location, $window) {
+  $scope.loc = $window.location;
+  $scope.refresh = function() {
+    $scope.loc = $window.location;
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head><title>Employee Registration</title></head>
+<body>
+<h2>Employee Registration Form</h2>
+<form onsubmit="return validate()">
+  Employee Name:  <input type="text" id="name"        placeholder="Full Name"><br><br>
+  Date of Birth:  <input type="text" id="dob"         placeholder="DD/MM/YYYY"><br><br>
+  Joining Date:   <input type="text" id="joining"     placeholder="DD/MM/YYYY"><br><br>
+  Salary:         <input type="text" id="salary"      placeholder="e.g. 25000"><br><br>
+  Department:     <input type="text" id="dept"        placeholder="Department"><br><br>
+  <input type="submit" value="Register">
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validate() {
+  var name    = document.getElementById('name').value.trim();
+  var dob     = document.getElementById('dob').value.trim();
+  var joining = document.getElementById('joining').value.trim();
+  var salary  = document.getElementById('salary').value.trim();
+  var dept    = document.getElementById('dept').value.trim();
+  var msg     = document.getElementById('msg');
+
+  var nameReg   = /^[A-Za-z ]+$/;
+  var dateReg   = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+  var salaryReg = /^\d{4,8}(\.\d{1,2})?$/;
+
+  if (!nameReg.test(name))     { msg.innerText = 'Name: letters only.';              return false; }
+  if (!dateReg.test(dob))      { msg.innerText = 'DOB must be DD/MM/YYYY.';          return false; }
+  if (!dateReg.test(joining))  { msg.innerText = 'Joining Date must be DD/MM/YYYY.'; return false; }
+  if (!salaryReg.test(salary)) { msg.innerText = 'Salary must be a valid number.';   return false; }
+  if (dept === '')             { msg.innerText = 'Department is required.';           return false; }
+
+  // Check joining > dob (basic year check)
+  var dobYear     = parseInt(dob.split('/')[2]);
+  var joiningYear = parseInt(joining.split('/')[2]);
+  if (joiningYear <= dobYear) {
+    msg.innerText = 'Joining date must be after date of birth.';
+    return false;
+  }
+
+  msg.style.color = 'green';
+  msg.innerText = 'Employee Registered Successfully!';
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student Feedback Form</title></head>
+<body>
+<h2>Student Feedback Form</h2>
+<form onsubmit="return validate()">
+  Name:      <input type="text"   id="name"     placeholder="Full Name"><br><br>
+  Email ID:  <input type="text"   id="email"    placeholder="Email"><br><br>
+  Mobile No: <input type="text"   id="mobile"   placeholder="10-digit mobile"><br><br>
+  Feedback:
+  <select id="feedback">
+    <option value="">-- Select --</option>
+    <option>Not good</option>
+    <option>Good</option>
+    <option>Very Good</option>
+    <option>Excellent</option>
+  </select><br><br>
+  <input type="submit" value="Submit">
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validate() {
+  var name     = document.getElementById('name').value.trim();
+  var email    = document.getElementById('email').value.trim();
+  var mobile   = document.getElementById('mobile').value.trim();
+  var feedback = document.getElementById('feedback').value;
+  var msg      = document.getElementById('msg');
+
+  var nameReg   = /^[A-Za-z ]+$/;
+  var emailReg  = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  var mobileReg = /^[6-9]\d{9}$/;
+
+  if (!nameReg.test(name))   { msg.innerText = 'Name must contain letters only.'; return false; }
+  if (!emailReg.test(email)) { msg.innerText = 'Invalid email address.';           return false; }
+  if (!mobileReg.test(mobile)) { msg.innerText = 'Mobile must be 10 digits starting with 6-9.'; return false; }
+  if (!feedback)             { msg.innerText = 'Please select feedback.';          return false; }
+
+  msg.style.color = 'green';
+  msg.innerText = 'Feedback submitted! Thank you, ' + name + '. Rating: ' + feedback;
+  return false;
+}
+</script>
+</body>
+</html>

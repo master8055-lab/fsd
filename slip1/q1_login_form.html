@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login Form</title></head>
+<body>
+<h2>User Login Form</h2>
+<form onsubmit="return validate()">
+  <label>Email ID: <input type="text" id="email" placeholder="Enter email"></label><br><br>
+  <label>Password: <input type="password" id="password" placeholder="Enter password"></label><br><br>
+  <input type="submit" value="Login">
+</form>
+<p id="msg" style="color:red;"></p>
+<script>
+function validate() {
+  var email = document.getElementById('email').value;
+  var pass  = document.getElementById('password').value;
+  var msg   = document.getElementById('msg');
+
+  var emailReg = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  var passReg  = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/;
+
+  if (!emailReg.test(email)) {
+    msg.innerText = 'ERROR: Invalid email address.';
+    return false;
+  }
+  if (!passReg.test(pass)) {
+    msg.innerText = 'ERROR: Password must be min 8 chars with letters and digits.';
+    return false;
+  }
+  msg.style.color = 'green';
+  msg.innerText = 'Login Successful!';
+  return false;
+}
+</script>
+</body>
+</html>
